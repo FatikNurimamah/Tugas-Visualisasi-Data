@@ -56,9 +56,16 @@ Membandingkan nilai penjualan antar empat wilayah (South, West, Central, dan Eas
 Menampilkan sepuluh sub-kategori produk dengan nilai penjualan tertinggi.
 
 ### Insight Utama
-Di bagian bawah dashboard ditampilkan ringkasan temuan utama dari data, seperti
-kategori dengan penjualan tertinggi, kategori dengan margin laba terendah, segmen
-pelanggan yang paling dominan, serta periode dengan penjualan tertinggi.
+Berikut temuan utama yang diperoleh dari hasil pengolahan dataset, yang juga
+ditampilkan pada bagian bawah dashboard:
+
+- Kategori **Technology** mencatat penjualan tertinggi, yaitu $836.154 (36,4% dari total penjualan).
+- Kategori **Furniture** memiliki margin laba terendah, hanya 2,5%, meskipun nilai penjualannya besar.
+- Segmen **Consumer** menjadi penyumbang penjualan terbesar, mencakup 50,6% dari keseluruhan.
+- Wilayah **West** merupakan wilayah dengan penjualan tertinggi.
+- Sub-kategori **Phones** menjadi produk dengan penjualan tertinggi.
+- Secara keseluruhan, margin laba toko sebesar 12,5% dari total penjualan.
+- Penjualan tertinggi tercatat pada **November 2017**, dengan tren yang cenderung meningkat menjelang akhir tahun.
 
 Setiap visualisasi dilengkapi dengan judul, label sumbu, legenda, serta tooltip
 interaktif yang menampilkan nilai detail ketika kursor diarahkan ke elemen chart.
