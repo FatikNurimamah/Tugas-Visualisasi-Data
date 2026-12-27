@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Analisis Penjualan Superstore</title>
+  <meta name="description" content="Dashboard visualisasi data penjualan Superstore (2014-2017) menggunakan Chart.js." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <h1>📊 Dashboard Analisis Penjualan Superstore</h1>
+      <p>Visualisasi data penjualan ritel Superstore periode 2014–2017</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Cards -->
+    <section class="kpi-grid" aria-label="Ringkasan metrik utama">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Penjualan</span>
+        <span class="kpi-value" id="kpi-sales">-</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Total Profit</span>
+        <span class="kpi-value" id="kpi-profit">-</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Jumlah Pesanan</span>
+        <span class="kpi-value" id="kpi-orders">-</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Jumlah Pelanggan</span>
+        <span class="kpi-value" id="kpi-customers">-</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Total Kuantitas</span>
+        <span class="kpi-value" id="kpi-qty">-</span>
+      </div>
+    </section>
+
+    <!-- Charts -->
+    <section class="charts-grid">
+      <div class="card">
+        <h2>Penjualan &amp; Profit per Kategori</h2>
+        <p class="card-sub">Bar Chart — membandingkan nilai antar kategori produk</p>
+        <div class="chart-wrap"><canvas id="barCategory"></canvas></div>
+      </div>
+
+      <div class="card">
+        <h2>Komposisi Penjualan per Segmen</h2>
+        <p class="card-sub">Pie Chart — proporsi penjualan tiap segmen pelanggan</p>
+        <div class="chart-wrap"><canvas id="pieSegment"></canvas></div>
+      </div>
+
+      <div class="card card-wide">
+        <h2>Tren Penjualan Bulanan</h2>
+        <p class="card-sub">Line Chart — perubahan total penjualan dari waktu ke waktu</p>
+        <div class="chart-wrap"><canvas id="lineMonthly"></canvas></div>
+      </div>
+
+      <div class="card">
+        <h2>Penjualan per Wilayah</h2>
+        <p class="card-sub">Bar Chart — perbandingan penjualan antar region</p>
+        <div class="chart-wrap"><canvas id="barRegion"></canvas></div>
+      </div>
+
+      <div class="card">
+        <h2>Top 10 Sub-Kategori</h2>
+        <p class="card-sub">Bar Chart — sub-kategori dengan penjualan tertinggi</p>
+        <div class="chart-wrap"><canvas id="barSub"></canvas></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Sumber data: Sample - Superstore Dataset · Dibuat dengan HTML, CSS, JavaScript &amp; Chart.js</p>
+  </footer>
+
+  <!-- Chart.js (lokal, agar tidak bergantung pada CDN) -->
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
