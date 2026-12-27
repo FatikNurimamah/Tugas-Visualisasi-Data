@@ -39,15 +39,15 @@ proses di sisi server.
 Dashboard menampilkan lima visualisasi utama, disertai
 ringkasan metrik pada bagian atas halaman berupa total penjualan, total profit, jumlah
 pesanan, jumlah pelanggan, dan total kuantitas.
-1. Penjualan dan Profit per Kategori
+1. Penjualan dan Profit per Kategori:
 Membandingkan total penjualan dan laba pada tiga kategori produk (Furniture, Office Supplies, dan Technology).
-2. Komposisi Penjualan per Segmen
+2. Komposisi Penjualan per Segmen:
 Menampilkan proporsi penjualan dari setiap segmen pelanggan (Consumer, Corporate, dan Home Office).
-3. Tren Penjualan Bulanan
+3. Tren Penjualan Bulanan:
 Menggambarkan perubahan penjualan dari bulan ke bulan sepanjang periode 2014–2017.
-4. Penjualan per Wilayah
+4. Penjualan per Wilayah:
 Membandingkan nilai penjualan antar empat wilayah (South, West, Central, dan East).
-5. Sepuluh Sub-Kategori Teratas
+5. Sepuluh Sub-Kategori Teratas:
 Menampilkan sepuluh sub-kategori produk dengan nilai penjualan tertinggi.
 
 ### Insight Utama
