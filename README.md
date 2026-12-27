@@ -80,5 +80,4 @@ Berikut temuan utama yang diperoleh dari hasil pengolahan dataset:
 - **Repository GitHub:** https://github.com/FatikNurimamah/Tugas-Visualisasi-Data
 - **Link Aplikasi (Vercel):** https://superstore-dashboard-delta.vercel.app
 
-Aplikasi di-deploy menggunakan platform Vercel sehingga dapat diakses melalui URL
-publik tanpa perlu menjalankannya secara lokal.
+
