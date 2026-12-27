@@ -36,7 +36,7 @@ proses di sisi server.
 
 ## Penjelasan Visualisasi
 
-Dashboard menampilkan lima visualisasi utama yang saling melengkapi, disertai
+Dashboard menampilkan lima visualisasi utama, disertai
 ringkasan metrik pada bagian atas halaman (total penjualan, total profit, jumlah
 pesanan, jumlah pelanggan, dan total kuantitas).
 
@@ -56,8 +56,7 @@ Membandingkan nilai penjualan antar empat wilayah (South, West, Central, dan Eas
 Menampilkan sepuluh sub-kategori produk dengan nilai penjualan tertinggi.
 
 ### Insight Utama
-Berikut temuan utama yang diperoleh dari hasil pengolahan dataset, yang juga
-ditampilkan pada bagian bawah dashboard:
+Berikut temuan utama yang diperoleh dari hasil pengolahan dataset:
 
 - Kategori **Technology** mencatat penjualan tertinggi, yaitu $836.154 (36,4% dari total penjualan).
 - Kategori **Furniture** memiliki margin laba terendah, hanya 2,5%, meskipun nilai penjualannya besar.
@@ -67,12 +66,6 @@ ditampilkan pada bagian bawah dashboard:
 - Secara keseluruhan, margin laba toko sebesar 12,5% dari total penjualan.
 - Penjualan tertinggi tercatat pada **November 2017**, dengan tren yang cenderung meningkat menjelang akhir tahun.
 
-Setiap visualisasi dilengkapi dengan judul, label sumbu, legenda, serta tooltip
-interaktif yang menampilkan nilai detail ketika kursor diarahkan ke elemen chart.
-Pemilihan warna dibuat konsisten agar informasi mudah dibaca, dan tata letak
-dirancang responsif sehingga dapat ditampilkan dengan baik pada perangkat desktop
-maupun telepon seluler.
-
 ## Teknologi yang Digunakan
 
 - HTML5
@@ -80,39 +73,12 @@ maupun telepon seluler.
 - JavaScript (ES6)
 - Chart.js versi 4
 
-## Struktur Proyek
 
-```
-.
-├── index.html             Struktur halaman dashboard
-├── style.css              Tata letak dan gaya tampilan yang responsif
-├── script.js              Inisialisasi dan konfigurasi chart (Chart.js)
-├── data/
-│   ├── data.js            Data hasil agregasi yang dibaca oleh dashboard
-│   └── Sample - Superstore.csv   Dataset asli sebagai sumber data
-├── vendor/
-│   └── chart.umd.min.js   Library Chart.js (disimpan lokal, tanpa CDN)
-├── vercel.json            Konfigurasi deployment pada Vercel
-└── README.md
-```
-
-## Cara Menjalankan Secara Lokal
-
-Dashboard dapat dibuka langsung melalui berkas `index.html` pada peramban, atau
-dijalankan menggunakan server statis sederhana:
-
-```bash
-python -m http.server 8000
-```
-
-Kemudian akses alamat `http://localhost:8000` melalui peramban.
 
 ## Deployment
 
 - **Repository GitHub:** https://github.com/FatikNurimamah/Tugas-Visualisasi-Data
-- **Link Aplikasi (Vercel):** _(isi dengan tautan hasil deployment pada Vercel)_
+- **Link Aplikasi (Vercel):**https://superstore-dashboard-delta.vercel.app
 
 Aplikasi di-deploy menggunakan platform Vercel sehingga dapat diakses melalui URL
-publik tanpa perlu menjalankannya secara lokal. Pengujian telah dilakukan pada
-peramban desktop maupun telepon seluler untuk memastikan tampilan tetap rapi dan
-berfungsi dengan baik.
+publik tanpa perlu menjalankannya secara lokal.
