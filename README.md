@@ -74,7 +74,7 @@ python -m http.server 8000
 
 ## 🌐 Deployment
 
-- **Repository GitHub:** _(isi dengan link repo kamu)_
+- **Repository GitHub:** https://github.com/FatikNurimamah/Tugas-Visualisasi-Data
 - **Link Aplikasi (Vercel):** _(isi dengan link deployment Vercel kamu)_
 
 ### Cara Deploy ke Vercel
