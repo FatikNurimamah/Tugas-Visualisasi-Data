@@ -10,7 +10,7 @@
 <body>
   <header class="header">
     <div class="header-inner">
-      <h1>📊 Dashboard Analisis Penjualan Superstore</h1>
+      <h1>Dashboard Analisis Penjualan Superstore</h1>
       <p>Visualisasi data penjualan ritel Superstore periode 2014–2017</p>
     </div>
   </header>
@@ -44,33 +44,39 @@
     <section class="charts-grid">
       <div class="card">
         <h2>Penjualan &amp; Profit per Kategori</h2>
-        <p class="card-sub">Bar Chart — membandingkan nilai antar kategori produk</p>
+        <p class="card-sub">Perbandingan penjualan dan laba antar kategori produk.</p>
         <div class="chart-wrap"><canvas id="barCategory"></canvas></div>
       </div>
 
       <div class="card">
         <h2>Komposisi Penjualan per Segmen</h2>
-        <p class="card-sub">Pie Chart — proporsi penjualan tiap segmen pelanggan</p>
+        <p class="card-sub">Proporsi penjualan tiap segmen pelanggan.</p>
         <div class="chart-wrap"><canvas id="pieSegment"></canvas></div>
       </div>
 
       <div class="card card-wide">
         <h2>Tren Penjualan Bulanan</h2>
-        <p class="card-sub">Line Chart — perubahan total penjualan dari waktu ke waktu</p>
+        <p class="card-sub">Perubahan penjualan dari bulan ke bulan.</p>
         <div class="chart-wrap"><canvas id="lineMonthly"></canvas></div>
       </div>
 
       <div class="card">
         <h2>Penjualan per Wilayah</h2>
-        <p class="card-sub">Bar Chart — perbandingan penjualan antar region</p>
+        <p class="card-sub">Perbandingan penjualan antar wilayah.</p>
         <div class="chart-wrap"><canvas id="barRegion"></canvas></div>
       </div>
 
       <div class="card">
         <h2>Top 10 Sub-Kategori</h2>
-        <p class="card-sub">Bar Chart — sub-kategori dengan penjualan tertinggi</p>
+        <p class="card-sub">Sepuluh sub-kategori dengan penjualan tertinggi.</p>
         <div class="chart-wrap"><canvas id="barSub"></canvas></div>
       </div>
+    </section>
+
+    <!-- Key Insights -->
+    <section class="card insights-card">
+      <h2>Insight Utama</h2>
+      <ul class="insights-list" id="insightsList"></ul>
     </section>
   </main>
 
@@ -80,7 +86,7 @@
 
   <!-- Chart.js (lokal, agar tidak bergantung pada CDN) -->
   <script src="vendor/chart.umd.min.js"></script>
-  <script src="data.js"></script>
+  <script src="data/data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

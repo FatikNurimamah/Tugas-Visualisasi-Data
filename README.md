@@ -1,93 +1,111 @@
-# 📊 Dashboard Analisis Penjualan Superstore
+# Dashboard Analisis Penjualan Superstore
 
-Dashboard visualisasi data berbasis web yang menyajikan informasi penjualan ritel
-**Superstore** (periode 2014–2017) secara interaktif dan mudah dipahami.
-Dibangun menggunakan **HTML, CSS, JavaScript**, dan library **[Chart.js](https://www.chartjs.org/)**.
+## Judul dan Tujuan Dashboard
 
----
+Dashboard Analisis Penjualan Superstore adalah aplikasi visualisasi data berbasis
+web yang dikembangkan untuk menyajikan informasi penjualan ritel secara ringkas,
+informatif, dan mudah dipahami. Aplikasi ini dibangun menggunakan HTML, CSS, dan
+JavaScript dengan dukungan library [Chart.js](https://www.chartjs.org/) untuk
+menghasilkan visualisasi yang interaktif.
 
-## 🎯 Tujuan Dashboard
+Tujuan dari dashboard ini adalah membantu pengguna memahami pola dan performa
+penjualan sebuah toko ritel, mencakup perbandingan nilai antar kategori produk,
+tren penjualan dari waktu ke waktu, serta komposisi penjualan berdasarkan segmen
+pelanggan. Dengan menyajikan data dalam bentuk visual, informasi yang semula
+berupa ribuan baris transaksi dapat diinterpretasikan dengan lebih cepat dan
+akurat untuk mendukung pengambilan keputusan.
 
-Membantu pengguna memahami performa penjualan toko ritel melalui visualisasi
-yang informatif, mencakup perbandingan antar kategori, tren penjualan dari waktu
-ke waktu, serta komposisi penjualan berdasarkan segmen pelanggan.
+## Sumber dan Deskripsi Dataset
 
----
+- **Nama dataset:** Superstore Dataset (Sample - Superstore)
+- **Sumber:** Kaggle — [Superstore Dataset (Final)](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final),
+  diunggah oleh pengguna *vivek468*.
+- **Deskripsi:** Dataset berisi 9.994 catatan transaksi penjualan ritel di
+  Amerika Serikat selama periode 2014–2017. Setiap baris merepresentasikan satu
+  item produk dalam suatu pesanan, dengan atribut utama antara lain *Order Date*,
+  *Region*, *State*, *Category*, *Sub-Category*, *Segment*, *Sales*, *Quantity*,
+  *Discount*, dan *Profit*.
 
-## 📁 Sumber & Deskripsi Dataset
+Dataset asli disertakan di dalam repositori pada berkas
+`data/Sample - Superstore.csv`. Data mentah tersebut terlebih dahulu diproses dan
+diagregasi (dihitung total penjualan, profit, serta pengelompokan berdasarkan
+kategori, segmen, wilayah, dan periode waktu), kemudian hasilnya disimpan pada
+berkas `data/data.js`. Dashboard membaca data dari `data/data.js` agar tetap
+bersifat statis, ringan, dan dapat di-deploy tanpa memerlukan basis data atau
+proses di sisi server.
 
-- **Nama dataset:** Sample - Superstore
-- **Sumber:** Dataset publik Superstore (umum dipakai untuk latihan analisis data, tersedia di Kaggle).
-- **Deskripsi:** Berisi 9.994 transaksi penjualan ritel di Amerika Serikat selama
-  2014–2017, dengan kolom seperti *Order Date, Region, State, Category, Sub-Category,
-  Segment, Sales, Quantity, Discount,* dan *Profit*.
-- Data mentah diolah/diagregasi terlebih dahulu, lalu disimpan pada file
-  [`data.js`](data.js) agar dashboard tetap statis, cepat, dan mudah di-deploy.
+## Penjelasan Visualisasi
 
----
+Dashboard menampilkan lima visualisasi utama yang saling melengkapi, disertai
+ringkasan metrik pada bagian atas halaman (total penjualan, total profit, jumlah
+pesanan, jumlah pelanggan, dan total kuantitas).
 
-## 📈 Penjelasan Visualisasi
+### Penjualan dan Profit per Kategori
+Membandingkan total penjualan dan laba pada tiga kategori produk (Furniture, Office Supplies, dan Technology).
 
-| No | Visualisasi | Jenis Chart | Informasi yang Ditampilkan |
-|----|-------------|-------------|-----------------------------|
-| 1 | **Penjualan & Profit per Kategori** | Bar Chart | Membandingkan total penjualan dan profit antar 3 kategori produk (Furniture, Office Supplies, Technology). |
-| 2 | **Komposisi Penjualan per Segmen** | Pie Chart | Menampilkan proporsi penjualan tiap segmen pelanggan (Consumer, Corporate, Home Office). |
-| 3 | **Tren Penjualan Bulanan** | Line Chart | Menampilkan perubahan/tren total penjualan setiap bulan dari 2014 hingga 2017. |
-| 4 | **Penjualan per Wilayah** | Bar Chart | Membandingkan penjualan antar 4 region (South, West, Central, East). |
-| 5 | **Top 10 Sub-Kategori** | Bar Chart (horizontal) | Sub-kategori produk dengan penjualan tertinggi. |
+### Komposisi Penjualan per Segmen
+Menampilkan proporsi penjualan dari setiap segmen pelanggan (Consumer, Corporate, dan Home Office).
 
-Selain itu terdapat **kartu KPI** di bagian atas (Total Penjualan, Total Profit,
-Jumlah Pesanan, Jumlah Pelanggan, Total Kuantitas).
+### Tren Penjualan Bulanan
+Menggambarkan perubahan penjualan dari bulan ke bulan sepanjang periode 2014–2017.
 
-Setiap chart dilengkapi judul, label sumbu, warna yang konsisten, dan tooltip
-interaktif. Tata letak dibuat **responsif** sehingga rapi di desktop maupun smartphone.
+### Penjualan per Wilayah
+Membandingkan nilai penjualan antar empat wilayah (South, West, Central, dan East).
 
----
+### Sepuluh Sub-Kategori Teratas
+Menampilkan sepuluh sub-kategori produk dengan nilai penjualan tertinggi.
 
-## 🗂️ Struktur Proyek
+### Insight Utama
+Di bagian bawah dashboard ditampilkan ringkasan temuan utama dari data, seperti
+kategori dengan penjualan tertinggi, kategori dengan margin laba terendah, segmen
+pelanggan yang paling dominan, serta periode dengan penjualan tertinggi.
+
+Setiap visualisasi dilengkapi dengan judul, label sumbu, legenda, serta tooltip
+interaktif yang menampilkan nilai detail ketika kursor diarahkan ke elemen chart.
+Pemilihan warna dibuat konsisten agar informasi mudah dibaca, dan tata letak
+dirancang responsif sehingga dapat ditampilkan dengan baik pada perangkat desktop
+maupun telepon seluler.
+
+## Teknologi yang Digunakan
+
+- HTML5
+- CSS3 (Flexbox dan Grid untuk tata letak responsif)
+- JavaScript (ES6)
+- Chart.js versi 4
+
+## Struktur Proyek
 
 ```
 .
-├── index.html      # Struktur halaman dashboard
-├── style.css       # Tata letak & styling responsif
-├── script.js       # Inisialisasi chart (Chart.js)
-├── data.js         # Data hasil agregasi dari dataset
+├── index.html             Struktur halaman dashboard
+├── style.css              Tata letak dan gaya tampilan yang responsif
+├── script.js              Inisialisasi dan konfigurasi chart (Chart.js)
+├── data/
+│   ├── data.js            Data hasil agregasi yang dibaca oleh dashboard
+│   └── Sample - Superstore.csv   Dataset asli sebagai sumber data
 ├── vendor/
-│   └── chart.umd.min.js   # Library Chart.js (lokal, tanpa CDN)
-├── vercel.json     # Konfigurasi deploy Vercel
+│   └── chart.umd.min.js   Library Chart.js (disimpan lokal, tanpa CDN)
+├── vercel.json            Konfigurasi deployment pada Vercel
 └── README.md
 ```
 
----
+## Cara Menjalankan Secara Lokal
 
-## 🚀 Menjalankan Secara Lokal
-
-Cukup buka file `index.html` di browser, atau jalankan server statis sederhana:
+Dashboard dapat dibuka langsung melalui berkas `index.html` pada peramban, atau
+dijalankan menggunakan server statis sederhana:
 
 ```bash
-# Python
 python -m http.server 8000
-# lalu buka http://localhost:8000
 ```
 
----
+Kemudian akses alamat `http://localhost:8000` melalui peramban.
 
-## 🌐 Deployment
+## Deployment
 
 - **Repository GitHub:** https://github.com/FatikNurimamah/Tugas-Visualisasi-Data
-- **Link Aplikasi (Vercel):** _(isi dengan link deployment Vercel kamu)_
+- **Link Aplikasi (Vercel):** _(isi dengan tautan hasil deployment pada Vercel)_
 
-### Cara Deploy ke Vercel
-1. Upload seluruh source code ke repository GitHub.
-2. Buka [vercel.com](https://vercel.com) → **Add New Project** → **Import** repo GitHub tadi.
-3. Framework Preset: **Other** (ini proyek statis, tidak perlu build command).
-4. Klik **Deploy**. Vercel akan memberi URL publik yang bisa langsung diakses.
-
----
-
-## 🛠️ Teknologi
-
-- HTML5
-- CSS3 (Flexbox & Grid, responsif)
-- JavaScript (ES6)
-- Chart.js v4
+Aplikasi di-deploy menggunakan platform Vercel sehingga dapat diakses melalui URL
+publik tanpa perlu menjalankannya secara lokal. Pengujian telah dilakukan pada
+peramban desktop maupun telepon seluler untuk memastikan tampilan tetap rapi dan
+berfungsi dengan baik.

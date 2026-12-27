@@ -7,22 +7,22 @@ const fmtUSD = (v) =>
   "$" + v.toLocaleString("en-US", { maximumFractionDigits: 0 });
 const fmtNum = (v) => v.toLocaleString("id-ID");
 
-// Palet warna pastel: pink, ungu, biru
+// Palet warna pastel (PASTEL #1)
 const COLORS = {
-  pink: "#f7a8cd",
-  pinkBorder: "#ef88b8",
-  purple: "#c4abf0",
-  purpleBorder: "#a98be0",
-  blue: "#a3c4f3",
-  blueBorder: "#7fa9ec",
-  mint: "#aee5d8",
-  peach: "#fac7a8",
+  purple: "#cdb4db",
+  purpleBorder: "#b79ccb",
+  pinkLight: "#ffc8dd",
+  pink: "#ffafcc",
+  pinkBorder: "#ff93b9",
+  blueLight: "#bde0fe",
+  blue: "#a2d2ff",
+  blueBorder: "#7fbcf5",
 };
-const PIE_COLORS = [COLORS.pink, COLORS.purple, COLORS.blue, COLORS.mint, COLORS.peach];
+const PIE_COLORS = [COLORS.pink, COLORS.purple, COLORS.blue, COLORS.pinkLight, COLORS.blueLight];
 
 // Default global Chart.js
 Chart.defaults.font.family = "'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
-Chart.defaults.color = "#7a6e8c";
+Chart.defaults.color = "#6f6a7a";
 
 // ---------- KPI ----------
 document.getElementById("kpi-sales").textContent = fmtUSD(DATA.kpi.sales);
@@ -95,8 +95,8 @@ new Chart(document.getElementById("lineMonthly"), {
       {
         label: "Penjualan Bulanan",
         data: DATA.monthly.sales,
-        borderColor: COLORS.blueBorder,
-        backgroundColor: "rgba(163,196,243,0.25)",
+        borderColor: COLORS.blue,
+        backgroundColor: "rgba(189,224,254,0.4)",
         fill: true,
         tension: 0.3,
         pointRadius: 2,
@@ -123,7 +123,7 @@ new Chart(document.getElementById("barRegion"), {
   type: "bar",
   data: {
     labels: DATA.region.labels,
-    datasets: [{ label: "Penjualan", data: DATA.region.sales, backgroundColor: COLORS.purple, borderColor: COLORS.purpleBorder, borderWidth: 1, borderRadius: 6 }],
+    datasets: [{ label: "Penjualan", data: DATA.region.sales, backgroundColor: COLORS.blue, borderColor: COLORS.blueBorder, borderWidth: 1, borderRadius: 6 }],
   },
   options: {
     responsive: true,
@@ -153,3 +153,45 @@ new Chart(document.getElementById("barSub"), {
     },
   },
 });
+
+// ---------- Key Insights (dihasilkan otomatis dari DATA) ----------
+(function renderInsights() {
+  const sum = (a) => a.reduce((x, y) => x + y, 0);
+  const argmax = (a) => a.reduce((b, v, i) => (v > a[b] ? i : b), 0);
+  const argmin = (a) => a.reduce((b, v, i) => (v < a[b] ? i : b), 0);
+  const pct = (part, whole) => ((part / whole) * 100).toFixed(1);
+
+  const cat = DATA.category,
+    seg = DATA.segment,
+    reg = DATA.region,
+    sub = DATA.subcategory,
+    mon = DATA.monthly;
+
+  const totalCatSales = sum(cat.sales);
+  const totalSegSales = sum(seg.sales);
+
+  const ci = argmax(cat.sales); // kategori penjualan tertinggi
+  const margins = cat.sales.map((s, i) => (cat.profit[i] / s) * 100);
+  const lmi = argmin(margins); // kategori margin laba terendah
+  const si = argmax(seg.sales); // segmen dominan
+  const ri = argmax(reg.sales); // wilayah tertinggi
+  const mi = argmax(mon.sales); // bulan dengan penjualan puncak
+  const overallMargin = pct(DATA.kpi.profit, DATA.kpi.sales);
+
+  const NAMA_BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+  const [thn, bln] = mon.labels[mi].split("-");
+  const puncak = `${NAMA_BULAN[parseInt(bln, 10) - 1]} ${thn}`;
+
+  const insights = [
+    `Kategori <strong>${cat.labels[ci]}</strong> mencatat penjualan tertinggi, yaitu ${fmtUSD(cat.sales[ci])} (${pct(cat.sales[ci], totalCatSales)}% dari total penjualan).`,
+    `Kategori <strong>${cat.labels[lmi]}</strong> memiliki margin laba terendah, hanya ${margins[lmi].toFixed(1)}%, meskipun nilai penjualannya besar.`,
+    `Segmen <strong>${seg.labels[si]}</strong> menjadi penyumbang penjualan terbesar, mencakup ${pct(seg.sales[si], totalSegSales)}% dari keseluruhan.`,
+    `Wilayah <strong>${reg.labels[ri]}</strong> merupakan wilayah dengan penjualan tertinggi.`,
+    `Sub-kategori <strong>${sub.labels[0]}</strong> menjadi produk dengan penjualan tertinggi.`,
+    `Secara keseluruhan, margin laba toko sebesar <strong>${overallMargin}%</strong> dari total penjualan.`,
+    `Penjualan tertinggi tercatat pada <strong>${puncak}</strong>, dengan tren yang cenderung meningkat menjelang akhir tahun.`,
+  ];
+
+  const ul = document.getElementById("insightsList");
+  if (ul) ul.innerHTML = insights.map((t) => `<li>${t}</li>`).join("");
+})();
